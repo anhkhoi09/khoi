@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+
+  <!-- Khai báo trang: mã hóa, tiêu đề, font chữ, file CSS -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ca trực · Tân An Hòa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Oswald:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="giaodien.css">
+</head>
+<body>
+  <!-- Thanh điều khiển dùng chung cho mọi màn -->
+
+  <!-- THANH ĐIỀU KHIỂN: âm thanh, âm lượng, bỏ qua -->
+  <div class="controls">
+    <button id="soundBtn" type="button" aria-pressed="false">ÂM THANH: TẮT</button>
+    <input id="volume" type="range" min="0" max="100" value="100" aria-label="Âm lượng">
+    <button id="skipBtn" type="button">BỎ QUA</button>
+  </div>
+
+
+  <!-- MÀN 1: mở đầu (đồng hồ + lời dẫn) -->
+  <main id="intro">
+    <!-- Ảnh nền: hiệu ứng đèn đặt theo % của ảnh nên không lệch khi co giãn -->
+    <div class="scene" aria-hidden="true">
+      <img src="img/bg.jpg" alt="">
+      <div class="lamp-glow"></div>
+    </div>
+    <!-- Lớp tối và lớp nhiễu hạt phủ lên ảnh -->
+    <div class="shade"></div>
+    <div class="grain"></div>
+
+    <!-- Cột nội dung: giờ, ngày, đơn vị, lời dẫn, nút vào ca (chữ lời dẫn do JS gõ ra) -->
+    <section class="panel">
+      <h1 id="clock">09<span class="colon">:</span>35</h1>
+      <p class="date">THỨ HAI · 11/12/2026</p>
+      <p class="unit">TỔ ĐIỀU TRA HÌNH SỰ · CÔNG AN THÀNH PHỐ ĐÀ LẠT (HƯ CẤU)</p>
+      <p class="story" id="story" aria-label="Bạn là điều tra viên trực ban. Cả đêm không có gì."></p>
+      <button id="startBtn" type="button">VÀO CA TRỰC</button>
+    </section>
+
+    <!-- Lời nhắc đeo tai nghe (biểu tượng vẽ bằng SVG) -->
+    <p class="hint">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M4 15v-3a8 8 0 0 1 16 0v3"/>
+        <rect x="3" y="14" width="4" height="7" rx="1.5"/>
+        <rect x="17" y="14" width="4" height="7" rx="1.5"/>
+      </svg>
+      NÊN ĐEO TAI NGHE
+    </p>
+  </main>
+
+  <!-- Màn 2: điện thoại bàn đổ chuông -->
+
+  <!-- MÀN 2: cuộc gọi đến (ẩn cho tới khi bấm "Vào ca trực") -->
+  <section id="shift" hidden>
+    <img class="call-bg" src="img/bg-phone.jpg" alt="">
+    <img class="call-photo" src="img/bg-phone.jpg" alt="">
+    <div class="call-shade"></div>
+
+    <!-- Huy hiệu, người gọi, trạng thái, nút nghe / từ chối -->
+    <div class="call">
+      <div class="badge" aria-hidden="true">
+        <img src="img/logo.png" alt="">
+      </div>
+      <h2>THƯỢNG ÚY KHÔI</h2>
+      <p class="role">TỔ TRƯỞNG ĐIỀU TRA · MÁY BÀN</p>
+      <p class="status" id="status" aria-live="polite">MÁY NỘI BỘ · HỒI CHUÔNG 1</p>
+      <!-- Khung lời thoại: ẩn cho tới khi nhấc máy -->
+      <div id="dialog" role="log" tabindex="0" aria-label="Lời thoại cuộc gọi" hidden></div>
+      <button id="answerBtn" type="button">NHẤC MÁY</button>
+      <button id="declineBtn" type="button">TỪ CHỐI</button>
+    </div>
+  </section>
+
+  <!-- Nạp JavaScript ở cuối để các phần tử đã có sẵn -->
+  <script src="giaodien.js"></script>
+</body>
+</html>

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+
+  <!-- ======================================================== -->
+  <!--   Khai báo trang: tiêu đề, mô tả, font, CSS -->
+  <!-- ======================================================== -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HỒ SƠ MẬT – Trò chơi phá án</title>
+  <meta name="description" content="Tiếp cận hồ sơ, phân tích chứng cứ, đối chiếu lời khai và tự mình giải mã vụ án.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Playfair+Display:wght@600;700&display=swap&subset=vietnamese" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+
+  <!-- Sợi dây đỏ báo tiến độ cuộn trang, ánh sáng xuyên rèm -->
+
+  <!-- ======================================================== -->
+  <!--   TRANG TRÍ NỀN: thanh tiến độ, rèm, viền tối, đèn còi -->
+  <!-- ======================================================== -->
+  <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+  <div class="blinds" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="siren" aria-hidden="true"></div>
+
+  <!-- Băng cảnh báo -->
+  <!-- ▸ Băng phong tỏa hiện trường -->
+  <div class="tape-bar" aria-hidden="true"><span>/// HIỆN TRƯỜNG ĐANG ĐƯỢC PHONG TỎA /// KHÔNG PHẬN SỰ MIỄN VÀO /// HIỆN TRƯỜNG ĐANG ĐƯỢC PHONG TỎA /// KHÔNG PHẬN SỰ MIỄN VÀO /// HIỆN TRƯỜNG ĐANG ĐƯỢC PHONG TỎA ///</span></div>
+
+  <!-- Thẻ điều tra viên (menu) -->
+
+  <!-- ======================================================== -->
+  <!--   MENU ĐIỀU HƯỚNG -->
+  <!-- ======================================================== -->
+  <header class="nav">
+    <a class="badge-id" href="#top">
+      <span class="star">★</span>
+      <span><b>HỒ SƠ MẬT</b><small>Phòng điều tra hình sự</small></span>
+    </a>
+    <button class="burger" id="burger" aria-label="Mở menu">☰ MENU</button>
+    <nav id="menu">
+      <a href="#cach-choi">Hướng dẫn</a>
+      <a href="#chung-cu">Chứng cứ</a>
+      <a href="#vu-an">Tủ hồ sơ</a>
+      <a href="#nhan-tin">Cộng sự</a>
+      <a href="login.html" class="acc" id="accLink">Tài khoản</a>
+    </nav>
+  </header>
+
+  <!-- Bìa hồ sơ -->
+
+  <!-- ======================================================== -->
+  <!--   BÌA HỒ SƠ (đầu trang) -->
+  <!-- ======================================================== -->
+  <section class="hero" id="hero">
+    <div class="folder">
+      <div class="folder-tab">HỒ SƠ SỐ 01 · ĐANG MỞ</div>
+      <div class="folder-body">
+        <div class="stamp-top" id="stampTop" title="Bấm để đóng lại dấu">TUYỆT MẬT</div>
+        <p class="typed">Mã vụ án: <b>DS-2026-001</b> &nbsp;|&nbsp; Tình trạng: <b class="red">CHƯA KẾT LUẬN</b></p>
+        <h1>Mọi vụ án đều<br>có <span class="mark">lời giải.</span><br>Bạn sẽ tìm ra?</h1>
+        <p class="typed lead">Tiếp cận hồ sơ, phân tích chứng cứ, đối chiếu lời khai và tự mình giải mã những vụ án bí ẩn.</p>
+        <a class="btn" href="#vu-an">▶ Mở hồ sơ, bắt đầu điều tra</a>
+        <ul class="tags">
+          <li>Miễn phí</li><li>Chơi trên trình duyệt</li><li>1 người chơi</li><li>Nên đeo tai nghe</li><li class="warn">Nội dung án mạng</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ▸ Ảnh polaroid và tờ ghi chú bên cạnh -->
+    <aside class="photo-wrap">
+      <div class="clip"></div>
+      <div class="polaroid">
+        <div class="scene"><svg class="chalk" viewBox="0 0 200 130" aria-hidden="true"><g fill="none" stroke="rgba(255,255,255,.8)" stroke-width="2.5" stroke-dasharray="7 5" stroke-linecap="round" stroke-linejoin="round"><circle cx="30" cy="65" r="15"/><path d="M44 54L58 46L74 24L90 20L88 34L76 52L112 46L150 30L172 26L174 38L152 58L172 82L168 96L146 92L112 74L76 78L84 100L76 110L60 104L58 82L44 76Z"/></g></svg><b class="mk" style="left:14%;top:22%">1</b><b class="mk" style="left:70%;top:62%">2</b><b class="mk" style="left:46%;top:14%">3</b><div class="tape-x">KHÔNG ĐƯỢC VƯỢT QUA</div></div>
+        <p>Ảnh hiện trường số 07</p>
+      </div>
+      <div class="note-it">"Ly nước còn 1/3. Ai đã đặt nó ở đó?"<br><small>— ghi chú tay của điều tra viên</small></div>
+    </aside>
+  </section>
+
+  <!-- Quy trình -->
+
+  <!-- ======================================================== -->
+  <!--   §1: QUY TRÌNH ĐIỀU TRA (3 bước) -->
+  <!-- ======================================================== -->
+  <section class="section" id="cach-choi">
+    <h2 class="title"><i>§1</i> Quy trình điều tra</h2>
+    <ol class="steps">
+      <li class="reveal"><span class="tagnum">01</span><h3>Tiếp cận hồ sơ</h3><p>Bắt đầu với hồ sơ vụ án, thông tin hiện trường và những dữ kiện ban đầu. Mọi chi tiết đều có thể là chìa khóa.</p></li>
+      <li class="reveal"><span class="tagnum">02</span><h3>Truy tìm manh mối</h3><p>Phân tích chứng cứ, đối chiếu lời khai, kết nối các dữ kiện và phát hiện điểm bất thường.</p></li>
+      <li class="reveal"><span class="tagnum">03</span><h3>Khép lại vụ án</h3><p>Tổng hợp bằng chứng, xác định diễn biến và đưa ra kết luận. Liệu bạn có tìm đúng sự thật?</p></li>
+    </ol>
+  </section>
+
+  <!-- Bảng chứng cứ: kéo thả được -->
+
+  <!-- ======================================================== -->
+  <!--   §2: BẢNG CHỨNG CỨ -->
+  <!--   data-tag: tiêu đề tài liệu | data-clue: nội dung hiện khi bấm -->
+  <!-- ======================================================== -->
+  <section class="board-sec" id="chung-cu">
+    <div class="wrap">
+      <h2 class="title light"><i>§2</i> Bảng chứng cứ</h2>
+      <p class="sub light">Kéo từng tài liệu để sắp xếp lại, sợi dây đỏ sẽ đi theo. Bấm vào tài liệu để đọc nội dung.</p>
+      <div class="board" id="board">
+        <svg class="string" id="string" aria-hidden="true"></svg>
+
+        <div class="item p1 reveal" tabindex="0" role="button" data-tag="Ảnh chụp hiện trường · số 07"
+             data-clue="Phòng ngủ tầng 2. Giường trống, cửa khép hờ nhưng không có dấu hiệu bị cạy phá. Trên bàn đầu giường có một hộp thuốc chia ngày và một ly nước còn khoảng một phần ba.">
+          <i class="pin"></i><img src="img/bien-ban-kham-nghiem.jpg" alt="" draggable="false"><b>Hiện trường</b><small>Ảnh chụp 07</small></div>
+        <div class="item p2 reveal" tabindex="0" role="button" data-tag="Thẻ căn cước · nạn nhân"
+             data-clue="Hồ Văn P., 68 tuổi. Có tiền sử tim mạch nhẹ. Theo người nhà, tối hôm đó ông vẫn ăn uống bình thường và vào phòng nghỉ lúc 21 giờ 15.">
+          <i class="pin"></i><img src="img/nhat-ky-cuoc-goi.jpg" alt="" draggable="false"><b>Nhật kí</b><small>Cuộc gọi</small></div>
+        <div class="item p3 reveal" tabindex="0" role="button" data-tag="Trích xuất camera · 22:41"
+             data-clue="Camera hành lang ghi nhận có người đi vào khu vực phòng ngủ lúc 22 giờ 41, khi ông P. đã nghỉ. Hình ảnh mờ, chưa xác định được danh tính.">
+          <i class="pin"></i><img src="img/camera.jpg" alt="" draggable="false"><b>Camera</b><small>Trích xuất 22:41</small></div>
+        <div class="item p4 reveal" tabindex="0" role="button" data-tag="Tin nhắn nhóm gia đình"
+             data-clue="Lúc 20 giờ 30, nhóm chat gia đình nhắc đến “bản di chúc mới”. Một tin nhắn ngay sau đó đã bị thu hồi. Ai đã gửi, và vì sao thu hồi?">
+          <i class="pin"></i><img src="img/tin-nhan.jpg" alt="" draggable="false"><b>Tin nhắn</b><small>Cuộc trò chuyện</small></div>
+        <div class="item p5 reveal" tabindex="0" role="button" data-tag="Vật chứng · hộp chia thuốc"
+             data-clue="Hộp chia thuốc theo ngày: ngăn tối thứ Bảy đã trống, nhưng ngăn sáng Chủ nhật cũng bị mở. Ai đã mở ngăn đó, và để làm gì?">
+          <i class="pin"></i><img src="img/email-nhap.jpg" alt="" draggable="false"><b>Email</b><small>Vật chứng</small></div>
+        <div class="item p6 reveal" tabindex="0" role="button" data-tag="Sao kê tài khoản ngân hàng"
+             data-clue="Tài khoản của nạn nhân có một khoản rút lớn trước ngày giỗ ba ngày. Người nhận tiền chưa được xác định.">
+          <i class="pin"></i><img src="img/kiem-toan.jpg" alt="" draggable="false"><b>Sao kê</b><small>Tài khoản ngân hàng</small></div>
+        <div class="item p7 reveal" tabindex="0" role="button" data-tag="Báo cáo pháp y sơ bộ"
+             data-clue="Chưa tìm thấy dấu hiệu bạo lực. Đang chờ kết quả xét nghiệm độc chất. Thời điểm tử vong ước tính từ 22 giờ 30 đến 23 giờ 30.">
+          <i class="pin"></i><img src="img/mai.jpg" alt="" draggable="false"><b>Lời khai</b><small>Nghi phạm số 1</small></div>
+        <div class="item p8 reveal" tabindex="0" role="button" data-tag="Biên bản lời khai · nghi phạm số 3"
+             data-clue="Nghi phạm số 3 khai rằng đã ở trong bếp suốt buổi tối. Tuy nhiên, hai người khác nhớ đã thấy người này ở tầng trên lúc 22 giờ 40.">
+          <i class="pin"></i><img src="img/thanh.jpg" alt="" draggable="false"><b>Lời khai</b><small>Nghi phạm số 3</small></div>
+      </div>
+      <p class="note-b">Một phần hồ sơ vụ án số 01.</p>
+    </div>
+  </section>
+
+  <!-- Tủ hồ sơ -->
+
+  <!-- ======================================================== -->
+  <!--   §3: TỦ HỒ SƠ -->
+  <!-- ======================================================== -->
+  <section class="section" id="vu-an">
+    <h2 class="title"><i>§3</i> Tủ lưu trữ hồ sơ</h2>
+    <p class="sub">Mỗi tập hồ sơ là một vụ án. Đọc kỹ, và đừng tin lời khai đầu tiên.</p>
+
+    <div class="cabinet">
+      <!-- ▸ Hồ sơ 01: đang mở -->
+      <article class="drawer open reveal">
+        <div class="drawer-head">
+          <span class="lbl">HS-01</span><b>Căn phòng khóa kín</b><em class="st st-open">ĐANG MỞ</em>
+        </div>
+        <div class="drawer-body">
+          <div class="file-cover"><span>HỒ SƠ</span><strong>01</strong></div>
+          <div>
+            <p>Nạn nhân được phát hiện đã tử vong trong phòng làm việc riêng. Cửa phòng khóa từ bên trong. Không có dấu hiệu đột nhập rõ ràng.</p>
+            <ul class="meta"><li>1 người chơi</li><li>11 tài liệu</li><li>5 nghi phạm</li><li>Miễn phí</li></ul>
+            <a class="btn" href="giaodien.html">▶ Nhận vụ án</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="drawer reveal">
+        <div class="drawer-head">
+          <!-- ▸ Hồ sơ 02: khóa, đếm ngược tới data-date -->
+          <span class="lbl">HS-02</span><b>Bí ẩn căn biệt thự số 17</b><em class="st st-soon">TUYỆT MẬT</em>
+        </div>
+        <div class="drawer-body">
+          <div class="file-cover locked"><span>HỒ SƠ</span><strong>02</strong></div>
+          <div>
+            <p>Một doanh nhân mất tích bí ẩn, những đoạn camera ghi lại các sự kiện mâu thuẫn với lời khai của những người trong nhà.</p>
+            <p class="unlock">Giải mật sau:</p>
+            <div class="count" data-date="2027-01-09T00:00:00+07:00"><div><b>--</b>Ngày</div><div><b>--</b>Giờ</div><div><b>--</b>Phút</div><div><b>--</b>Giây</div></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="drawer reveal">
+        <div class="drawer-head">
+          <!-- ▸ Hồ sơ 03: khóa, đếm ngược tới data-date -->
+          <span class="lbl">HS-03</span><b>Bức thư lúc nửa đêm</b><em class="st st-soon">TUYỆT MẬT</em>
+        </div>
+        <div class="drawer-body">
+          <div class="file-cover locked"><span>HỒ SƠ</span><strong>03</strong></div>
+          <div>
+            <p>Một lá thư nặc danh xuất hiện sau một buổi tiệc, hé lộ bí mật bị che giấu nhiều năm giữa các thành viên trong gia đình.</p>
+            <p class="unlock">Giải mật sau:</p>
+            <div class="count" data-date="2027-01-23T00:00:00+07:00"><div><b>--</b>Ngày</div><div><b>--</b>Giờ</div><div><b>--</b>Phút</div><div><b>--</b>Giây</div></div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- ▸ Ba điểm nổi bật của trò chơi -->
+    <div class="features">
+      <div><h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4.2a2 2 0 0 1 1.5.7L12 6h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Hồ sơ đa dạng</h3><p>Biên bản, lời khai, hình ảnh, tin nhắn và dữ liệu liên quan trong một hệ thống tài liệu phong phú.</p></div>
+      <div><h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5 21 21"/></svg>Tự tay phá án</h3><p>Thu thập manh mối, đối chiếu lời khai, dùng gợi ý khi cần. Mỗi phát hiện có thể đổi hướng điều tra.</p></div>
+      <div><h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H19v13H5.5A1.5 1.5 0 0 0 4 18.5zM4 18.5A1.5 1.5 0 0 0 5.5 20H19v-3"/><path d="M8 8h7M8 11h5"/></svg>Câu chuyện Việt Nam</h3><p>Từ quan hệ gia đình đến tiền bạc, tình cảm và những bí mật đời thường.</p></div>
+    </div>
+  </section>
+
+  <!-- Điện tín -->
+
+  <!-- ======================================================== -->
+  <!--   ĐĂNG KÝ NHẬN TIN QUA EMAIL -->
+  <!-- ======================================================== -->
+  <section class="section" id="nhan-tin">
+    <div class="telegram">
+      <p class="tg-head">★ ĐIỆN TÍN KHẨN ★</p>
+      <h2>Đừng bỏ lỡ vụ án tiếp theo.</h2>
+      <p>Để lại email, chúng tôi sẽ gửi thông báo khi có hồ sơ mới.</p>
+      <form id="form" novalidate>
+        <input type="email" id="email" placeholder="Địa chỉ email của bạn" required>
+        <button class="btn" type="submit">Đăng ký</button>
+      </form>
+      <p class="msg" id="msg" role="status"></p>
+    </div>
+  </section>
+
+
+  <!-- ======================================================== -->
+  <!--   CHÂN TRANG -->
+  <!-- ======================================================== -->
+  <footer>
+    <div class="cols">
+      <div><h4>Bắt đầu</h4><a href="#vu-an">Bắt đầu điều tra</a><a href="#cach-choi">Hướng dẫn</a><a href="#chung-cu">Kho chứng cứ</a></div>
+      <div><h4>Hồ sơ</h4><a href="#vu-an">Số 01 · Căn phòng khóa kín</a><a href="#nhan-tin">Tin mới</a></div>
+      <div><h4>Theo dõi</h4><a href="#">Instagram</a><a href="#">Threads</a></div>
+    </div>
+    <p class="end">— HẾT HỒ SƠ —</p>
+    <p class="copy">© 2026 HỒ SƠ MẬT · Nhân vật, địa danh và cơ quan trong trò chơi đều là hư cấu.</p>
+  </footer>
+
+  <!-- Cửa sổ đọc tài liệu -->
+
+  <!-- ======================================================== -->
+  <!--   CỬA SỔ ĐỌC TÀI LIỆU (mặc định ẩn) -->
+  <!-- ======================================================== -->
+  <div class="modal" id="modal" hidden>
+    <div class="paper-modal" role="dialog" aria-modal="true" aria-labelledby="mTag">
+      <button class="x" id="mClose" aria-label="Đóng">✕</button>
+      <p class="m-tag" id="mTag"></p>
+      <p class="m-text" id="mText"></p>
+      <div class="m-stamp">ĐÃ XEM</div>
+    </div>
+  </div>
+
+  <!-- ▸ account.js: trạng thái đăng nhập | script.js: tương tác của trang -->
+  <script src="account.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

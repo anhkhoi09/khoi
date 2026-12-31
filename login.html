@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+
+  <!-- ======================================================== -->
+  <!--   Khai báo trang: font, style.css (chung) và auth.css (riêng) -->
+  <!-- ======================================================== -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đăng nhập – HỒ SƠ MẬT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Playfair+Display:wght@600;700&display=swap&subset=vietnamese" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body class="auth-page">
+
+  <!-- Ánh sáng xuyên rèm + đèn pin -->
+
+  <!-- ======================================================== -->
+  <!--   HIỆU ỨNG NỀN: rèm cửa và đèn pin -->
+  <!-- ======================================================== -->
+  <div class="blinds" aria-hidden="true"></div>
+  <div class="spot" aria-hidden="true"></div>
+
+
+  <!-- ======================================================== -->
+  <!--   MENU ĐIỀU HƯỚNG -->
+  <!-- ======================================================== -->
+  <header class="nav">
+    <a class="badge-id" href="index.html">
+      <span class="star">★</span>
+      <span><b>HỒ SƠ MẬT</b><small>Phòng điều tra hình sự</small></span>
+    </a>
+    <button class="burger" id="burger" aria-label="Mở menu">☰ MENU</button>
+    <nav id="menu">
+      <a href="index.html#cach-choi">§1 Hướng dẫn</a>
+      <a href="index.html#chung-cu">§2 Chứng cứ</a>
+      <a href="index.html#vu-an">§3 Tủ hồ sơ</a>
+      <a href="index.html#nhan-tin">§4 Cộng sự</a>
+      <a href="login.html" class="acc" id="accLink">Tài khoản</a>
+    </nav>
+  </header>
+
+  <main class="auth">
+    <!-- Thẻ điều tra viên treo bằng dây đỏ -->
+
+    <!-- ======================================================== -->
+    <!--   CỘT TRÁI: thẻ điều tra viên (JS điền tên, mã, ngày) -->
+    <!-- ======================================================== -->
+    <aside class="idcard-wrap">
+      <div class="tilt" id="tilt">
+        <div class="idcard">
+          <div class="slot"></div>
+          <div class="id-head">ĐIỀU TRA VIÊN · THẺ ĐỊNH DANH</div>
+          <div class="id-main">
+            <div class="id-photo">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+              <span id="idInit"></span>
+            </div>
+            <dl>
+              <dt>Họ tên</dt><dd id="idName">? ? ? ? ?</dd>
+              <dt>Mã số</dt><dd id="idCode">DS-000000</dd>
+              <dt>Cấp bậc</dt><dd>Tân binh</dd>
+              <dt>Ngày cấp</dt><dd id="idDate">--/--/----</dd>
+            </dl>
+          </div>
+          <div class="id-bar"></div>
+          <div class="id-stamp" id="idStamp">CHƯA XÁC MINH</div>
+          <div class="holo"></div>
+        </div>
+      </div>
+      <p class="id-note">"Xuất trình thẻ để tiếp cận hồ sơ vụ án."</p>
+    </aside>
+
+    <!-- Bìa hồ sơ + biểu mẫu -->
+
+    <!-- ======================================================== -->
+    <!--   CỘT PHẢI: bìa hồ sơ chứa form đăng nhập -->
+    <!-- ======================================================== -->
+    <section class="auth-folder">
+      <div class="ftabs">
+        <a class="ftab active" href="login.html">Đăng nhập</a>
+        <a class="ftab" href="register.html">Đăng ký</a>
+      </div>
+      <div class="folder-body">
+        <!-- Máy quét vân tay -->
+        <!-- ▸ Máy quét vân tay (chỉ là hiệu ứng) -->
+        <div class="scan" id="scan" title="Máy quét vân tay">
+          <div class="scanline"></div>
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M32 8c-13 0-22 9-22 22v6"/><path d="M32 14c-9.5 0-16 6.5-16 16v10c0 4-1 7-3 10"/>
+            <path d="M32 20c-6 0-10 4-10 10v8c0 6-2 10-5 14"/><path d="M32 26c-2.5 0-4 1.8-4 4v10c0 7-2 12-5 16"/>
+            <path d="M32 32v10c0 6-1.5 11-3.5 15"/><path d="M38 28c1.3 1.2 2 3 2 5v7c0 5-1 9-3 13"/>
+            <path d="M44 24c2.5 2.5 4 5.5 4 9v6c0 4-.8 8-2 11"/><path d="M50 20c3.7 3.7 6 8.5 6 14"/><path d="M32 8c13 0 22 9 22 22"/>
+          </svg>
+        </div>
+        <div class="slam" id="slam" aria-hidden="true"></div>
+
+        <p class="typed">Biểu mẫu: <b>XÁC MINH DANH TÍNH</b> &nbsp;|&nbsp; Mức độ: <b class="red">HẠN CHẾ</b></p>
+        <h1 class="has-scan">Chào mừng<br>trở lại, <span class="mark">điều tra viên.</span></h1>
+
+        <!-- ▸ Form: email, mật khẩu, ghi nhớ, nút đăng nhập, thông báo -->
+        <form id="loginForm" novalidate>
+          <label for="email">Email</label>
+          <input id="email" type="email" autocomplete="email" placeholder="ten@email.com" required>
+
+          <label for="password">Mật khẩu</label>
+          <div class="pw">
+            <input id="password" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu" required>
+            <button type="button" class="eye" data-target="password" aria-label="Hiện hoặc ẩn mật khẩu">HIỆN</button>
+          </div>
+
+          <label class="check"><input type="checkbox" id="remember"> Ghi nhớ đăng nhập trên máy này</label>
+
+          <button class="btn" id="submitBtn" type="submit">▶ Quét &amp; đăng nhập</button>
+          <p class="msg" id="msg" role="status" aria-live="polite"></p>
+        </form>
+
+        <p class="switch">Chưa có thẻ điều tra viên? <a href="register.html">Đăng ký ngay →</a></p>
+      </div>
+    </section>
+  </main>
+
+
+  <!-- ======================================================== -->
+  <!--   CHÂN TRANG -->
+  <!-- ======================================================== -->
+  <footer>
+    <p class="end">— HẾT BIỂU MẪU —</p>
+    <p class="copy">© 2026 HỒ SƠ MẬT · Nhân vật, địa danh và cơ quan trong trò chơi đều là hư cấu.</p>
+  </footer>
+
+  <!-- ▸ account.js: menu tài khoản | auth.js: xử lý đăng nhập -->
+  <script src="account.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>

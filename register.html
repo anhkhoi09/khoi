@@ -1,0 +1,179 @@
+<!doctype html>
+<!-- Trang đăng ký tài khoản điều tra viên -->
+<html lang="vi">
+  <head>
+    <!-- ▸ Font, style.css (chung) và auth.css (riêng) -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Đăng ký – HỒ SƠ MẬT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Playfair+Display:wght@600;700&display=swap&subset=vietnamese"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="auth.css" />
+  </head>
+  <body class="auth-page">
+    <!-- ▸ Hiệu ứng rèm cửa và đèn pin -->
+    <div class="blinds" aria-hidden="true"></div>
+    <div class="spot" aria-hidden="true"></div>
+
+    <!-- Menu trên cùng -->
+
+    <!-- ======================================================== -->
+    <!--   MENU -->
+    <!-- ======================================================== -->
+    <header class="nav">
+      <a class="badge-id" href="index.html">
+        <span class="star">★</span>
+        <span><b>HỒ SƠ MẬT</b><small>Phòng điều tra hình sự</small></span>
+      </a>
+      <button class="burger" id="burger" aria-label="Mở menu">☰ MENU</button>
+      <nav id="menu">
+        <a href="index.html#cach-choi">§1 Hướng dẫn</a>
+        <a href="index.html#chung-cu">§2 Chứng cứ</a>
+        <a href="index.html#vu-an">§3 Tủ hồ sơ</a>
+        <a href="index.html#nhan-tin">§4 Cộng sự</a>
+        <a href="login.html" class="acc" id="accLink">Tài khoản</a>
+      </nav>
+    </header>
+
+    <!-- Nội dung chính: thẻ định danh bên trái, biểu mẫu bên phải -->
+
+    <!-- ======================================================== -->
+    <!--   NỘI DUNG CHÍNH -->
+    <!-- ======================================================== -->
+    <main class="auth">
+      <!-- Thẻ điều tra viên: tự điền theo tên đang gõ -->
+      <aside class="idcard-wrap">
+        <div class="tilt" id="tilt">
+          <div class="idcard">
+            <div class="slot"></div>
+            <div class="id-head">ĐIỀU TRA VIÊN · THẺ ĐỊNH DANH</div>
+            <!-- ▸ Ảnh và thông tin trên thẻ (auth.js điền theo id) -->
+            <div class="id-main">
+              <div class="id-photo">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="8" r="4" />
+                  <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8" />
+                </svg>
+                <span id="idInit"></span>
+              </div>
+              <dl>
+                <dt>Họ tên</dt>
+                <dd id="idName">? ? ? ? ?</dd>
+                <dt>Mã số</dt>
+                <dd id="idCode">DS-000000</dd>
+                <dt>Cấp bậc</dt>
+                <dd>Tân binh</dd>
+                <dt>Ngày cấp</dt>
+                <dd id="idDate">--/--/----</dd>
+              </dl>
+            </div>
+            <div class="id-bar"></div>
+            <div class="id-stamp" id="idStamp">ĐANG LÀM HỒ SƠ</div>
+            <div class="holo"></div>
+          </div>
+        </div>
+        <p class="id-note">"Gõ tên của bạn, thẻ sẽ tự điền theo."</p>
+      </aside>
+
+      <!-- Bìa hồ sơ chứa biểu mẫu đăng ký -->
+
+      <!-- ======================================================== -->
+      <!--   BIỂU MẪU ĐĂNG KÝ -->
+      <!-- ======================================================== -->
+      <section class="auth-folder">
+        <div class="ftabs">
+          <a class="ftab" href="login.html">Đăng nhập</a>
+          <a class="ftab active" href="register.html">Đăng ký</a>
+        </div>
+        <div class="folder-body">
+          <div class="slam" id="slam" aria-hidden="true"></div>
+
+          <p class="typed">
+            Biểu mẫu: <b>ĐĂNG KÝ ĐIỀU TRA VIÊN</b> &nbsp;|&nbsp; Phí: <b class="red">MIỄN PHÍ</b>
+          </p>
+          <h1>Gia nhập<br />đội <span class="mark">điều tra.</span></h1>
+
+          <!-- Biểu mẫu (auth.js kiểm tra và xử lý) -->
+          <form id="registerForm" novalidate>
+            <!-- ▸ Ô 1: họ tên (tối đa 30 ký tự) -->
+            <label for="name">Họ tên hoặc biệt danh</label>
+            <input
+              id="name"
+              type="text"
+              maxlength="30"
+              autocomplete="nickname"
+              placeholder="Ví dụ: Thám tử Khoa"
+              required
+            />
+
+            <!-- ▸ Ô 2: email -->
+            <label for="email">Email</label>
+            <input id="email" type="email" autocomplete="email" placeholder="ten@email.com" required />
+
+            <!-- ▸ Ô 3: mật khẩu + thanh đo độ mạnh -->
+            <label for="password">Mật khẩu</label>
+            <div class="pw">
+              <input
+                id="password"
+                type="password"
+                autocomplete="new-password"
+                placeholder="Ít nhất 8 ký tự, có chữ và số"
+                required
+              />
+              <button type="button" class="eye" data-target="password" aria-label="Hiện hoặc ẩn mật khẩu">
+                HIỆN
+              </button>
+            </div>
+            <div class="strength" aria-hidden="true"><i id="bar"></i></div>
+            <small class="hint" id="strengthText">Độ mạnh mật khẩu: chưa nhập</small>
+
+            <!-- ▸ Ô 4: nhập lại mật khẩu -->
+            <label for="password2">Nhập lại mật khẩu</label>
+            <div class="pw">
+              <input
+                id="password2"
+                type="password"
+                autocomplete="new-password"
+                placeholder="Nhập lại mật khẩu"
+                required
+              />
+              <button type="button" class="eye" data-target="password2" aria-label="Hiện hoặc ẩn mật khẩu">
+                HIỆN
+              </button>
+            </div>
+
+            <!-- ▸ Đồng ý điều khoản, nút gửi, thông báo -->
+            <label class="check"
+              ><input type="checkbox" id="terms" /> Tôi hiểu các vụ án đều là hư cấu và đồng ý với điều khoản
+              sử dụng</label
+            >
+
+            <button class="btn" id="submitBtn" type="submit">▶ Nộp hồ sơ đăng ký</button>
+            <p class="msg" id="msg" role="status" aria-live="polite"></p>
+          </form>
+
+          <p class="switch">Đã có thẻ? <a href="login.html">Đăng nhập →</a></p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Chân trang -->
+
+    <!-- ======================================================== -->
+    <!--   CHÂN TRANG VÀ SCRIPT -->
+    <!-- ======================================================== -->
+    <footer>
+      <p class="end">— HẾT BIỂU MẪU —</p>
+      <p class="copy">© 2026 HỒ SƠ MẬT · Nhân vật, địa danh và cơ quan trong trò chơi đều là hư cấu.</p>
+    </footer>
+
+    <!-- Mã xử lý tài khoản -->
+    <script src="account.js"></script>
+    <script src="auth.js"></script>
+  </body>
+</html>

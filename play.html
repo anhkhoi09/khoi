@@ -1,0 +1,173 @@
+<!doctype html>
+<!-- Trang chơi vụ án DS-2026-001 -->
+<html lang="vi">
+  <head>
+    <!-- ▸ Font và các file CSS (file nạp sau ghi đè file trước) -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Căn phòng khóa kín – HỒ SƠ MẬT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Patrick+Hand&family=Playfair+Display:wght@600;700&display=swap&subset=vietnamese"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="play.css" />
+    <link rel="stylesheet" href="khung.css" />
+    <link rel="stylesheet" href="xem-anh.css" />
+  </head>
+  <body class="play-page" id="top">
+    <!-- Menu giống trang chủ -->
+
+    <!-- ======================================================== -->
+    <!--   MENU -->
+    <!-- ======================================================== -->
+    <header class="nav">
+      <a class="badge-id" href="index.html">
+        <span class="star">★</span>
+        <span><b>HỒ SƠ MẬT</b><small>Phòng điều tra hình sự</small></span>
+      </a>
+      <button class="burger" id="burger" aria-label="Mở menu">☰ MENU</button>
+      <nav id="menu">
+        <a href="index.html#cach-choi">Hướng dẫn</a>
+        <a href="index.html#chung-cu">Chứng cứ</a>
+        <a href="index.html#vu-an">Tủ hồ sơ</a>
+        <a href="index.html#nhan-tin">Cộng sự</a>
+        <a href="login.html" class="acc" id="accLink">Tài khoản</a>
+      </nav>
+    </header>
+
+    <!-- Bìa vụ án + số liệu -->
+
+    <!-- ======================================================== -->
+    <!--   DẢI VỤ ÁN: mã án, tên, tiến độ chặng, điểm -->
+    <!-- ======================================================== -->
+    <div class="g-top">
+      <div class="g-title">
+        <div class="case-no"><small>Vụ án số</small><b>DS-2026-001</b></div>
+        <div>
+          <h1>Căn phòng khóa kín</h1>
+          <p class="case-state"><i></i><span id="caseState">ĐANG ĐIỀU TRA</span></p>
+        </div>
+      </div>
+      <ol class="stepper" id="stepper" aria-label="Tiến độ các chặng"></ol>
+      <div class="stats">
+        <span><b id="statSeen">0/6</b>hồ sơ đã xem</span>
+        <span><b id="statScore">1000</b>điểm</span>
+      </div>
+    </div>
+
+
+    <!-- ======================================================== -->
+    <!--   KHU VỰC CHƠI -->
+    <!-- ======================================================== -->
+    <main class="g-main">
+      <!-- Trái: tủ hồ sơ -->
+      <!-- ▸ Cột trái: play.js đổ danh sách hồ sơ vào #folders -->
+      <aside class="g-left">
+        <h2>Tủ hồ sơ</h2>
+        <p class="g-sub">Bấm vào hồ sơ để bóc niêm phong.</p>
+        <div id="folders"></div>
+      </aside>
+
+      <!-- Giữa: bảng chứng cứ -->
+      <!-- ▸ Bên phải: bảng chứng cứ -->
+      <section id="board">
+        <!-- ▸ Dây phong tỏa trang trí (t1 → t4) -->
+        <div class="tapes" aria-hidden="true">
+          <i class="t t1"
+            ><span
+              >HIỆN TRƯỜNG ĐANG PHONG TỎA ◆ CẤM VÀO ◆ HIỆN TRƯỜNG ĐANG PHONG TỎA ◆ CẤM VÀO ◆ HIỆN TRƯỜNG ĐANG
+              PHONG TỎA ◆ CẤM VÀO ◆ HIỆN TRƯỜNG ĐANG PHONG TỎA ◆ CẤM VÀO ◆ HIỆN TRƯỜNG ĐANG PHONG TỎA ◆ CẤM
+              VÀO ◆ HIỆN TRƯỜNG ĐANG PHONG TỎA ◆ CẤM VÀO ◆ HIỆN TRƯỜNG ĐANG PHONG TỎA ◆ CẤM VÀO ◆ HIỆN TRƯỜNG
+              ĐANG PHONG TỎA ◆ CẤM VÀO ◆</span
+            ></i
+          ><i class="t t2"
+            ><span
+              >HIỆN TRƯỜNG ĐANG PHONG TỎA ◆ CẤM VÀO ◆ HIỆN TRƯỜNG ĐANG PHONG TỎA ◆ CẤM VÀO ◆ HIỆN TRƯỜNG ĐANG
+              PHONG TỎA ◆ CẤM VÀO ◆ HIỆN TRƯỜNG ĐANG PHONG TỎA ◆ CẤM VÀO ◆ HIỆN TRƯỜNG ĐANG PHONG TỎA ◆ CẤM
+              VÀO ◆ HIỆN TRƯỜNG ĐANG PHONG TỎA ◆ CẤM VÀO ◆ HIỆN TRƯỜNG ĐANG PHONG TỎA ◆ CẤM VÀO ◆ HIỆN TRƯỜNG
+              ĐANG PHONG TỎA ◆ CẤM VÀO ◆</span
+            ></i
+          ><i class="t t3"
+            ><span
+              >HIỆN TRƯỜNG ĐANG PHONG TỎA ◆ CẤM VÀO ◆ HIỆN TRƯỜNG ĐANG PHONG TỎA ◆ CẤM VÀO ◆ HIỆN TRƯỜNG ĐANG
+              PHONG TỎA ◆ CẤM VÀO ◆ HIỆN TRƯỜNG ĐANG PHONG TỎA ◆ CẤM VÀO ◆ HIỆN TRƯỜNG ĐANG PHONG TỎA ◆ CẤM
+              VÀO ◆ HIỆN TRƯỜNG ĐANG PHONG TỎA ◆ CẤM VÀO ◆ HIỆN TRƯỜNG ĐANG PHONG TỎA ◆ CẤM VÀO ◆ HIỆN TRƯỜNG
+              ĐANG PHONG TỎA ◆ CẤM VÀO ◆</span
+            ></i
+          ><i class="t t4"
+            ><span
+              >HIỆN TRƯỜNG ĐANG PHONG TỎA ◆ CẤM VÀO ◆ HIỆN TRƯỜNG ĐANG PHONG TỎA ◆ CẤM VÀO ◆ HIỆN TRƯỜNG ĐANG
+              PHONG TỎA ◆ CẤM VÀO ◆ HIỆN TRƯỜNG ĐANG PHONG TỎA ◆ CẤM VÀO ◆ HIỆN TRƯỜNG ĐANG PHONG TỎA ◆ CẤM
+              VÀO ◆ HIỆN TRƯỜNG ĐANG PHONG TỎA ◆ CẤM VÀO ◆ HIỆN TRƯỜNG ĐANG PHONG TỎA ◆ CẤM VÀO ◆ HIỆN TRƯỜNG
+              ĐANG PHONG TỎA ◆ CẤM VÀO ◆</span
+            ></i
+          >
+        </div>
+        <!-- ▸ Lớp SVG vẽ dây đỏ và nút gửi kết quả -->
+        <svg id="strings"></svg>
+        <button id="btnSubmit">Gửi kết quả</button>
+      </section>
+    </main>
+
+    <!-- Cửa sổ đọc tài liệu -->
+
+    <!-- ======================================================== -->
+    <!--   CÁC CỬA SỔ NỔI -->
+    <!-- ======================================================== -->
+    <div class="modal" id="docModal">
+      <div class="box">
+        <div class="box-head">
+          <h3 id="docTitle"></h3>
+          <button class="close">✕</button>
+        </div>
+        <div id="docTabs"></div>
+        <div class="paper" id="docPaper"></div>
+        <div class="box-foot">
+          <span>Bấm vào chữ gạch vàng để nhặt manh mối.</span>
+          <button class="btn" id="btnPinDoc">Ghim lên bảng</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cửa sổ kết luận -->
+    <!-- ▸ Câu hỏi và đáp án do play.js chèn vào #verdictBody -->
+    <div class="modal" id="verdictModal">
+      <div class="box">
+        <div class="box-head">
+          <h3>Phiếu kết luận</h3>
+          <button class="close">✕</button>
+        </div>
+        <div id="verdictBody"></div>
+        <div class="box-foot">
+          <span id="verdictMsg"></span>
+          <button class="btn" id="btnSend">Nộp kết luận</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Xem ảnh biên bản phóng to -->
+    <div id="anhLon" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
+      <button class="al-close" aria-label="Đóng">✕</button>
+      <div class="al-stage"><img id="anhLonImg" alt="" /></div>
+      <p id="anhLonCap"></p>
+      <small class="al-hint">Bấm vào ảnh để xem cỡ gốc · Bấm nền hoặc nhấn Esc để đóng</small>
+    </div>
+
+    <!-- ▸ Thông báo nhỏ -->
+    <div id="toast"></div>
+
+    <!-- Thứ tự nạp quan trọng: dữ liệu trước, luật chơi sau, xem-anh.js cuối cùng -->
+
+    <!-- ======================================================== -->
+    <!--   NẠP JAVASCRIPT -->
+    <!-- ======================================================== -->
+    <script src="account.js"></script>
+    <script src="data.js"></script>
+    <script src="play.js"></script>
+    <script src="khung.js"></script>
+    <script src="xem-anh.js"></script>
+  </body>
+</html>

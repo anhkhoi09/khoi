@@ -1,0 +1,727 @@
+/* Trang đăng nhập / đăng ký – dùng chung với style.css */
+
+/* ==================================================
+   1. NỀN: rèm cửa và đèn pin
+   ================================================== */
+/* Không cho trang cuộn ngang */
+.auth-page {
+  overflow-x: hidden;
+}
+
+/* Bóng rèm cửa: các sọc vàng nghiêng, trôi chậm lên xuống */
+.blinds {
+  position: fixed;
+  inset: -20% -10%;
+  z-index: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(180deg,rgba(255,206,120,.10) 0 30px,transparent 30px 66px);
+  transform: skewY(-9deg);
+  -webkit-mask-image: linear-gradient(115deg,#000 0,transparent 62%);
+  mask-image: linear-gradient(115deg,#000 0,transparent 62%);
+  animation: drift 14s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  from {
+    translate: 0 -18px;
+  }
+  to {
+    translate: 0 24px;
+  }
+}
+
+/* Đèn pin: tối dần quanh con trỏ (--sx, --sy) */
+.spot {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  background: radial-gradient(circle 360px at var(--sx,50%) var(--sy,40%),transparent 0,rgba(0,0,0,.55) 100%);
+}
+
+/* Đưa nội dung và chân trang lên trên lớp rèm */
+.auth,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Màn hình cảm ứng không có chuột nên tắt đèn pin */
+@media(hover:none) {
+  .spot {
+    display: none;
+  }
+}
+
+
+/* ==================================================
+   2. BỐ CỤC
+   ================================================== */
+/* 2 cột: thẻ bên trái, biểu mẫu bên phải */
+.auth {
+  max-width: 1050px;
+  margin: 40px auto 70px;
+  padding: 0 6%;
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 50px;
+  align-items: start;
+}
+
+
+/* ==================================================
+   3. THẺ ĐIỀU TRA VIÊN
+   ================================================== */
+/* Thẻ đứng yên khi cuộn trang */
+.idcard-wrap {
+  position: sticky;
+  top: 90px;
+}
+
+/* Nghiêng theo chuột (--rx, --ry do auth.js đặt) */
+.tilt {
+  transform: perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  transition: transform .15s ease-out;
+  margin-top: 80px;
+}
+
+/* Khung thẻ */
+.idcard {
+  position: relative;
+  background: var(--paper);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  padding: 0 0 22px;
+  max-width: 340px;
+  margin: 0 auto;
+  box-shadow: 10px 14px 0 #000;
+  transform: rotate(-3deg);
+  transform-origin: 50% -70px;
+  animation: swing 2.2s ease-out both;
+}
+
+/* Thẻ đung đưa khi mới mở trang */
+@keyframes swing {
+  0% {
+    transform: rotate(14deg);
+  }
+  25% {
+    transform: rotate(-9deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+  72% {
+    transform: rotate(-4.5deg);
+  }
+  100% {
+    transform: rotate(-3deg);
+  }
+}
+
+/* Dây đeo màu đỏ và khe luồn dây */
+.idcard::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -80px;
+  width: 3px;
+  height: 72px;
+  margin-left: -1px;
+  background: var(--red);
+  box-shadow: 0 0 6px rgba(179,38,30,.6);
+}
+
+.slot {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  width: 70px;
+  height: 16px;
+  margin-left: -35px;
+  border-radius: 8px;
+  background: var(--desk);
+  border: 3px solid #6b5a3a;
+}
+
+/* Tiêu đề, ảnh và thông tin */
+.id-head {
+  background: var(--ink);
+  color: var(--paper);
+  font: 700 12px var(--type);
+  letter-spacing: 2px;
+  text-align: center;
+  padding: 22px 10px 9px;
+}
+
+.id-main {
+  display: flex;
+  gap: 16px;
+  padding: 20px 18px 12px;
+}
+
+.id-photo {
+  position: relative;
+  width: 92px;
+  height: 112px;
+  flex: none;
+  background: linear-gradient(160deg,#cdbd96,#a99468);
+  border: 2px solid var(--ink);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.id-photo svg {
+  width: 62px;
+  height: 62px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.6;
+  opacity: .6;
+}
+
+.id-photo span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 700 38px var(--serif);
+  color: var(--ink);
+  background: inherit;
+  opacity: 0;
+  transition: .3s;
+}
+
+.id-photo span.on {
+  opacity: 1;
+}
+
+.idcard dl {
+  min-width: 0;
+}
+
+.idcard dt {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #7a6a48;
+}
+
+.idcard dd {
+  font: 700 16px var(--serif);
+  margin-bottom: 6px;
+  word-break: break-word;
+  min-height: 22px;
+}
+
+/* Mã vạch */
+.id-bar {
+  height: 26px;
+  margin: 6px 18px 0;
+  background: repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 6px,transparent 6px 10px);
+}
+
+/* Con dấu trên thẻ (thêm class ok thì đổi màu xanh) */
+.id-stamp {
+  position: absolute;
+  right: 12px;
+  bottom: 42px;
+  transform: rotate(-12deg);
+  border: 3px double var(--red);
+  color: var(--red);
+  font: 700 15px var(--serif);
+  letter-spacing: 2px;
+  padding: 3px 10px;
+  background: rgba(239,230,207,.88);
+  transition: .3s;
+}
+
+.id-stamp.ok {
+  color: #1d6b2b;
+  border-color: #1d6b2b;
+  animation: pop .5s cubic-bezier(.2,1.6,.4,1);
+}
+
+@keyframes pop {
+  from {
+    transform: rotate(-12deg) scale(2.4);
+    opacity: 0;
+  }
+  to {
+    transform: rotate(-12deg) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Ánh hologram (--hx là vị trí vệt sáng) */
+.holo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+  background: linear-gradient(115deg,transparent 28%,rgba(255,255,255,.7) 46%,rgba(120,210,255,.45) 52%,rgba(255,160,220,.35) 58%,transparent 72%);
+  background-size: 260% 100%;
+  background-position: var(--hx,50%) 0;
+}
+
+/* Dòng chú thích dưới thẻ */
+.id-note {
+  margin-top: 36px;
+  text-align: center;
+  color: var(--muted);
+  font-style: italic;
+  font-size: 14px;
+}
+
+
+/* ==================================================
+   4. BÌA HỒ SƠ CHỨA BIỂU MẪU
+   ================================================== */
+/* Bìa rơi xuống khi mở trang */
+.auth-folder {
+  animation: dropin .9s cubic-bezier(.2,1,.3,1) both;
+}
+
+@keyframes dropin {
+  from {
+    opacity: 0;
+    transform: translateY(-50px) rotate(-1.8deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Hai tab Đăng nhập / Đăng ký */
+.ftabs {
+  display: flex;
+  gap: 6px;
+  margin-left: 20px;
+}
+
+.ftab {
+  background: #a98f5c;
+  color: #4a3d22;
+  font: 700 13px var(--type);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 9px 22px;
+  border-radius: 10px 10px 0 0;
+  transition: .2s;
+}
+
+.ftab:hover {
+  background: #c4a96f;
+  transform: translateY(-2px);
+}
+
+.ftab.active {
+  background: var(--manila);
+  color: var(--ink);
+}
+
+/* Thân bìa và vết ố cà phê ở góc dưới */
+.auth-folder .folder-body {
+  padding: 32px 36px 36px;
+  overflow: hidden;
+}
+
+.auth-folder .folder-body::after {
+  content: "";
+  position: absolute;
+  right: 26px;
+  bottom: 26px;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  border: 7px solid rgba(110,60,20,.15);
+  box-shadow: inset 0 0 8px rgba(110,60,20,.18),0 0 6px rgba(110,60,20,.12);
+  pointer-events: none;
+}
+
+/* Tiêu đề (has-scan: chừa chỗ cho máy quét) */
+.auth-folder h1 {
+  font-size: clamp(28px,4vw,42px);
+  line-height: 1.15;
+  margin: 16px 0 22px;
+  color: #1d150c;
+}
+
+.auth-folder h1.has-scan {
+  padding-right: 110px;
+}
+
+/* Vệt bút đánh dấu chạy dưới chữ */
+.auth-folder .mark {
+  background: linear-gradient(transparent 55%,rgba(179,38,30,.4) 55%) no-repeat;
+  background-size: 0 100%;
+  animation: hl 1s .7s ease-out forwards;
+}
+
+@keyframes hl {
+  to {
+    background-size: 100% 100%;
+  }
+}
+
+
+/* ==================================================
+   5. HIỆU ỨNG BÁO KẾT QUẢ
+   ================================================== */
+/* Rung khi nhập sai */
+.shake {
+  animation: shake .5s;
+}
+
+@keyframes shake {
+  10%,
+  90% {
+    transform: translateX(-3px);
+  }
+  20%,
+  80% {
+    transform: translateX(6px);
+  }
+  30%,
+  50%,
+  70% {
+    transform: translateX(-9px);
+  }
+  40%,
+  60% {
+    transform: translateX(9px);
+  }
+}
+
+/* Dấu lớn đóng lên hồ sơ: ok = xanh, bad = đỏ, go = chạy hiệu ứng */
+.slam {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  z-index: 6;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  font: 700 clamp(30px,6vw,58px) var(--serif);
+  letter-spacing: 6px;
+  border: 6px double;
+  padding: 6px 26px;
+  background: rgba(217,191,140,.86);
+  transform: translate(-50%,-50%) rotate(-12deg) scale(0);
+}
+
+.slam.ok {
+  color: #1d6b2b;
+  border-color: #1d6b2b;
+}
+
+.slam.bad {
+  color: var(--red);
+  border-color: var(--red);
+}
+
+.slam.go {
+  animation: slam .6s cubic-bezier(.2,1.5,.4,1) forwards;
+}
+
+@keyframes slam {
+  0% {
+    opacity: 0;
+    transform: translate(-50%,-50%) rotate(-12deg) scale(3.2);
+  }
+  55% {
+    opacity: 1;
+    transform: translate(-50%,-50%) rotate(-12deg) scale(.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%,-50%) rotate(-12deg) scale(1);
+  }
+}
+
+
+/* ==================================================
+   6. MÁY QUÉT VÂN TAY
+   ================================================== */
+/* Trạng thái bình thường */
+.scan {
+  position: absolute;
+  top: 24px;
+  right: 26px;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: #14110d;
+  color: #6b5a3a;
+  border: 4px solid var(--ink);
+  box-shadow: inset 0 0 14px #000,4px 5px 0 rgba(0,0,0,.55);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  transition: color .3s;
+}
+
+.scan svg {
+  width: 58px;
+  height: 58px;
+}
+
+.scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 8%;
+  height: 3px;
+  background: #7ee08a;
+  box-shadow: 0 0 12px 3px rgba(126,224,138,.8);
+  animation: scan 2.6s ease-in-out infinite alternate;
+  opacity: .75;
+}
+
+@keyframes scan {
+  from {
+    top: 8%;
+  }
+  to {
+    top: 88%;
+  }
+}
+
+/* Đang quét: màu xanh, vạch quét chạy nhanh */
+.scan.scanning {
+  color: #7ee08a;
+}
+
+.scan.scanning .scanline {
+  animation-duration: .55s;
+  opacity: 1;
+}
+
+/* Thành công */
+.scan.ok {
+  color: #7ee08a;
+  box-shadow: inset 0 0 14px #000,0 0 0 4px #1d6b2b,0 0 20px rgba(126,224,138,.7);
+}
+
+.scan.ok .scanline {
+  display: none;
+}
+
+/* Thất bại: màu đỏ và rung */
+.scan.fail {
+  color: #ff6a5f;
+  animation: shake .5s;
+}
+
+.scan.fail .scanline {
+  background: #ff6a5f;
+  box-shadow: 0 0 12px 3px rgba(255,106,95,.8);
+}
+
+
+/* ==================================================
+   7. BIỂU MẪU
+   ================================================== */
+/* Nhãn và ô nhập */
+form label {
+  display: block;
+  font: 700 12px var(--type);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin: 16px 0 6px;
+  color: #3a2e1b;
+}
+
+form input[type=text],
+form input[type=email],
+form input[type=password] {
+  width: 100%;
+  padding: 12px 14px;
+  background: rgba(255,255,255,.55);
+  border: 2px solid var(--ink);
+  font: 16px var(--type);
+  color: var(--ink);
+  border-radius: 0;
+  caret-color: var(--red);
+  transition: background .2s,box-shadow .2s;
+}
+
+form input:focus {
+  outline: 0;
+  background: #fff9e6;
+  box-shadow: 5px 5px 0 var(--red);
+  transform: translate(-2px,-2px);
+}
+
+form input::placeholder {
+  color: #8d7b57;
+}
+
+/* Ô mật khẩu, chừa chỗ cho nút hiện / ẩn */
+.pw {
+  position: relative;
+}
+
+.pw input {
+  padding-right: 78px;
+}
+
+.eye {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  bottom: 6px;
+  background: var(--ink);
+  color: var(--paper);
+  border: 0;
+  padding: 0 12px;
+  font: 700 11px var(--type);
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.eye:hover {
+  background: var(--red);
+}
+
+/* Thanh độ mạnh mật khẩu và dòng gợi ý */
+.strength {
+  height: 7px;
+  background: rgba(0,0,0,.18);
+  margin-top: 8px;
+}
+
+.strength i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--red);
+  transition: .3s;
+}
+
+.hint {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  color: #5d4e30;
+}
+
+/* Ô đánh dấu (checkbox) */
+form label.check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 400;
+  font-size: 14px;
+  margin: 18px 0 22px;
+  cursor: pointer;
+}
+
+.check input {
+  margin-top: 4px;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--red);
+  flex: none;
+}
+
+/* Nút gửi (busy: đang xử lý) */
+form .btn {
+  width: 100%;
+  text-align: center;
+}
+
+.btn.busy {
+  opacity: .7;
+  cursor: wait;
+  pointer-events: none;
+}
+
+/* Dòng thông báo: ok = xanh, err = đỏ */
+.msg {
+  margin-top: 14px;
+  min-height: 22px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.msg.ok {
+  color: #1d6b2b;
+}
+
+.msg.err {
+  color: var(--red);
+}
+
+/* Dòng chuyển giữa đăng nhập và đăng ký */
+.switch {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px dashed #8a7447;
+  font-size: 14px;
+  position: relative;
+  z-index: 1;
+}
+
+.switch a {
+  color: var(--red);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+
+/* ==================================================
+   8. ĐIỆN THOẠI VÀ MÁY TÍNH BẢNG (từ 900px trở xuống)
+   ================================================== */
+@media(max-width:900px) {
+  .auth {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-top: 20px;
+  }
+  .idcard-wrap {
+    position: static;
+  }
+  .idcard {
+    max-width: 300px;
+  }
+  .tilt {
+    margin-top: 70px;
+  }
+  .auth-folder .folder-body {
+    padding: 26px 20px 30px;
+  }
+  .scan {
+    width: 64px;
+    height: 64px;
+    top: 18px;
+    right: 16px;
+    border-width: 3px;
+  }
+  .scan svg {
+    width: 38px;
+    height: 38px;
+  }
+  .auth-folder h1.has-scan {
+    padding-right: 72px;
+  }
+}
+
+
+/* ==================================================
+   9. GIẢM CHUYỂN ĐỘNG
+   ================================================== */
+/* Dành cho người đã tắt hiệu ứng trong cài đặt máy */
+@media(prefers-reduced-motion:reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms!important;
+    animation-iteration-count: 1!important;
+    transition-duration: .01ms!important;
+  }
+}
